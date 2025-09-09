@@ -1,0 +1,23 @@
+<div class="navbar">
+  <a class="logo">MCQ Master</a>
+  <span class="menu-icon" (click)="toggleSidebar()">&#9776;</span>
+</div>
+<div *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" [class.active]="isSidebarOpen">
+  <div class="user-profile" *ngIf="currentUser as user">
+    <p>Active User:</p>
+    <img src="https://ui-avatars.com/api/?name={{user.fullName}}" alt="Avatar" />
+    <p>{{ user.fullName }}</p>
+    <small>@{{ user.userName }}</small>
+    <div>
+    </div>
+  </div>
+  <ul>
+    <li (click)="selectItem('homePage')">Home Page</li>
+    <li (click)="goToProfile()">Create Profile</li>
+    <li (click)="goToUserList()">User List</li>
+  </ul>
+  <button (click)="onLogout()">Logout</button>
+</div>

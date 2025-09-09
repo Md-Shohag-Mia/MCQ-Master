@@ -1,0 +1,46 @@
+<div class="list-container">
+  <h2>All Questions</h2>
+
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Options</th>
+      <th>Correct Option</th>
+      <th>Actions</th>
+    </tr>
+    <tr *ngFor="let q of questions; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ q.title }}</td>
+      <td>{{ q.category }}</td>
+      <td>
+        <ul>
+          <li *ngFor="let opt of q.options; let j = index">
+            {{ j + 1 }}. {{ opt.text }}
+          </li>
+        </ul>
+      </td>
+      <td>{{ q.correct + 1 }}</td>
+      <td>
+        <button (click)="deleteQuestion(i)">Delete</button>
+        <button (click)="editQuestion(i)">Edit</button>
+      </td>
+    </tr>
+  </table>
+  <div *ngIf="selectedQuestion !== null" class="edit-form">
+    <h3>Edit Question</h3>
+    <input [(ngModel)]="selectedQuestion.title" placeholder="Title" />
+    <input [(ngModel)]="selectedQuestion.category" placeholder="Category" />
+
+    <div *ngFor="let opt of selectedQuestion.options; let j = index">
+      <input [(ngModel)]="opt.text" placeholder="Option {{ j + 1 }}" />
+    </div>
+
+    <input type="number" [(ngModel)]="selectedQuestion.correct" placeholder="Correct Option Index" />
+
+    <button (click)="updateQuestionInList()">Save</button>
+    <button (click)="cancelEdit()">Cancel</button>
+  </div>
+</div>
+

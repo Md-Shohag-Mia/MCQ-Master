@@ -1,0 +1,48 @@
+<div class="login-container">
+  <!-- Heading -->
+  <h2 *ngIf="!registerMode">Login</h2>
+  <h2 *ngIf="registerMode">Register</h2>
+
+  <form *ngIf="!registerMode" (ngSubmit)="onLogin()">
+    <label>Username</label>
+    <input type="text" [(ngModel)]="userName" name="username" placeholder="enter your user name" required />
+
+    <label>Password</label>
+    <div class="password-container">
+      <input [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" name="password" placeholder="password"
+        required />
+
+      <span class="toggle-password" (click)="showPassword = !showPassword">
+        <i *ngIf="!showPassword" class="fa-solid fa-eye"></i> <!-- Show Password -->
+        <i *ngIf="showPassword" class="fa-solid fa-eye-slash"></i> <!-- Hide Password -->
+      </span>
+    </div>
+    <button type="submit">Login</button>
+    <button type="button" (click)="registerMode=true">Register</button>
+  </form>
+
+
+  <form *ngIf="registerMode" (ngSubmit)="onRegister()">
+    <label>Full Name</label>
+    <input [(ngModel)]="newUser.fullName" name="fullName" required />
+
+    <label>Username</label>
+    <input [(ngModel)]="newUser.userName" name="userName" required />
+
+    <label>Password</label>
+    <input [(ngModel)]="newUser.password" name="password" type="password" required />
+
+    <label>Address</label>
+    <input [(ngModel)]="newUser.address" name="address" />
+
+    <label>Mobile</label>
+    <input [(ngModel)]="newUser.mobile" name="mobile" />
+
+    <button type="submit">Register</button>
+
+    <button type="button" (click)="registerMode = false">Back to Login</button>
+  </form>
+
+
+  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+</div>

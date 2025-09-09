@@ -1,0 +1,30 @@
+<div class="routine-container">
+  <!-- Toggle Routine Button -->
+  <button (click)="toggleRoutine()">
+    {{ showRoutine ? 'Hide Routine' : 'Show Routine' }}
+  </button>
+
+  <!-- Routine Table -->
+  <table *ngIf="showRoutine">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Subject</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let exam of examTopics">
+        <td>{{ exam.date }}</td>
+        <td>{{ exam.subject }}</td>
+        <td [ngClass]="{
+              'status-running': getStatus(exam.date) === 'RUNNING',
+              'status-upcoming': getStatus(exam.date) === 'UPCOMING',
+              'status-completed': getStatus(exam.date) === 'COMPLETED'
+            }">
+          {{ getStatus(exam.date) }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

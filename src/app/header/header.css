@@ -1,0 +1,92 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #19a393;
+  color: white;
+  padding: 12px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 10px;
+  left: 25%;
+  width: 50%;
+  margin: 0 auto;
+  z-index: 1200;
+}
+
+logo {
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu-icon {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -350px; /* hidden by default */
+  width: 200px;
+  height: 100%;
+  background: #19a393;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  transition: left 0.3s ease;
+  z-index: 1200;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar .user-profile {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar img {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.sidebar ul li:hover {
+  background: #19a393;
+  color: white;
+}
+
+/* Sidebar button */
+.sidebar button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s;
+}
+
+.sidebar button:hover {
+  background: #c0392b;
+}
+

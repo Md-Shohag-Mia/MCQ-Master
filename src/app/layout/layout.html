@@ -1,0 +1,11 @@
+<nav class="p-4 bg-gray-800 text-white flex gap-4">
+  <a routerLink="/" routerLinkActive="font-bold" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+  |
+  <a routerLink="/exam" routerLinkActive="font-bold">Exam List</a>
+  |
+  <a routerLink="/student" routerLinkActive="font-bold">Student List</a>
+</nav>
+
+<div class="p-4">
+  <router-outlet></router-outlet>
+</div>

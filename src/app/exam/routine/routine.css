@@ -1,0 +1,67 @@
+/* General table styling */
+table {
+  width: 60%; /* Set a proper width for the table */
+  margin: 20px auto; /* Center horizontally and add top/bottom margin */
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+}
+
+th, td {
+  padding: 10px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Header styling */
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+
+/* Status colors */
+.status-running {
+  color: #ffffff;
+  background-color: #28a745; /* green */
+  
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.status-upcoming {
+  color: #ffffff;
+  background-color: #007bff; /* blue */
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.status-completed {
+  color: #ffffff;
+  background-color: #dc3545; /* red */
+
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Toggle button styling */
+button {
+  display: block;              /* makes it behave like a block */
+  margin: 20px auto;         /* auto centers horizontally */
+  padding: 10px 10px;
+  background-color: #19a393;   /* teal like your cards */
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}

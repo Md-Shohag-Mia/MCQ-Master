@@ -1,0 +1,25 @@
+<div class="exam-container">
+  <h2>Take Exam</h2>
+  <p>Questions found: {{questions.length}}</p>
+
+  <div *ngFor="let q of questions; let i = index" class="question-block">
+    <p><strong>{{ i + 1 }}. {{ q.title }}</strong></p>
+
+    <div *ngFor="let opt of q.options; let j = index">
+      <input type="radio" 
+      [name]="'question' + i" 
+      [(ngModel)]="userAnswers[i]" 
+      [value]="j" />
+      {{ opt.text }}
+    </div>
+  </div>
+
+  <button (click)="submitExam()" [disabled]="questions.length === 0">Submit Exam</button>
+  <div class="modal" *ngIf="showResult">
+    <div class="modal-content">
+      <span class="close" (click)="showResult = false">&times;</span>
+      <h3>Exam Result</h3>
+      <p>You got {{ score }} out of {{ questions.length }} correct!</p>
+    </div>
+  </div>
+</div>

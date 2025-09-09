@@ -1,0 +1,9 @@
+<!-- Main content -->
+<div class="main-content">
+  <h4 class="title">আপনি যে পরীক্ষায় অংশ নিতে চান</h4>
+  <div class="card-container">
+    <a *ngFor="let exam of examTypes" [routerLink]="[exam.id]" class="card">
+      {{ exam.name }}
+    </a>
+  </div>
+  <button (click)="goBack()">⬅ Back</button>

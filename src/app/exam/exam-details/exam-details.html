@@ -1,0 +1,33 @@
+<h2 class="title">Exam {{ examId }} Details</h2>
+<div class="card-container">
+  <a [routerLink]="['routine']" class="card">
+    <img src="assets/routine.png" alt="Routine">
+    <h3>Routine</h3>
+  </a>
+
+  <a [routerLink]="['results']" class="card">
+    <img src="assets/result.png" alt="Result">
+    <h3>Result</h3>
+  </a>
+
+  <a [routerLink]="['question']" class="card">
+    <img src="assets/questions.png" alt="Questions">
+    <h3>Question List</h3>
+  </a>
+
+  <a [routerLink]="['add-question']" class="card">
+    <img src="assets/add.png" alt="Add Question">
+    <h3>Add Question</h3>
+  </a>
+
+  <a [routerLink]="['take-exam']" class="card">
+    <img src="assets/exam.png" alt="Exam">
+    <h3>Take Exam</h3>
+  </a>
+</div>
+
+<button class="back-button" (click)="goBack()">⬅ Back</button>
+
+
+<router-outlet></router-outlet>
+

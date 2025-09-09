@@ -1,0 +1,66 @@
+/* Container to center table */
+.table-container {
+  display: flex;
+  flex-direction: column; /* stack table and button */
+  align-items: center;
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* User List Table Styling */
+table {
+  width: 80%; /* or any desired width */
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #19a393; /* teal header */
+  color: #fff;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+tr:hover {
+  background-color: #d1f0ed; /* subtle hover highlight */
+}
+
+/* Heading Styling */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 24px;
+}
+
+/* Back Button Styling */
+.table-container button {
+    display: block;          /* makes button a block element */
+    margin: 20px auto;       /* centers horizontally and adds top/bottom spacing */
+    padding: 10px 25px;      /* button size */
+    font-size: 16px;         
+    font-weight: 500;
+    color: #fff;             
+    background-color: #19a393; /* match table header */
+    border: none;            
+    border-radius: 6px;      
+    cursor: pointer;         
+    transition: background-color 0.3s;
+}
+
+.table-container button:hover {
+    background-color: #148f82; /* darker shade on hover */
+}
